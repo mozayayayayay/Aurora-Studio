@@ -1,0 +1,1 @@
+import type {CapacitorConfig} from '@capacitor/cli';const config:CapacitorConfig={appId:'com.aurorastudio.app',appName:'Aurora Studio',webDir:'dist',android:{backgroundColor:'#0b0d10'}};export default config;
