@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="32" fill="#0b0d10"/><path d="M64 17 76 51 111 64 76 77 64 111 52 77 17 64 52 51Z" fill="#d9f7ef"/><circle cx="64" cy="64" r="8" fill="#48d6b0"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080014"/><stop offset=".55" stop-color="#12002d"/><stop offset="1" stop-color="#05000f"/></linearGradient>
+ <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b00ff" stop-opacity=".05"/><stop offset=".45" stop-color="#a100ff" stop-opacity=".8"/><stop offset="1" stop-color="#4d00ff" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="letter" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff3ff"/><stop offset=".45" stop-color="#dca6ff"/><stop offset="1" stop-color="#7900ff"/></linearGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#8500ff"/><stop offset=".55" stop-color="#f4d8ff"/><stop offset="1" stop-color="#a100ff"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="18" y="18" width="476" height="476" rx="112" fill="url(#bg)" stroke="#6900ff" stroke-width="5"/>
+<path d="M18 300C105 190 110 280 190 170S360 155 494 45V18H18Z" fill="url(#aurora)" filter="url(#glow)"/>
+<path d="M18 430C110 360 145 465 260 420S390 420 494 345V494H18Z" fill="url(#aurora)" filter="url(#glow)"/>
+<g fill="#f7eaff" filter="url(#glow)"><path d="M386 100l8 27 27 8-27 8-8 27-8-27-27-8 27-8z"/><path d="M112 158l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/></g>
+<path d="M256 104 130 389h74l52-121 52 121h74L256 104Z" fill="url(#letter)" filter="url(#glow)"/>
+<path d="M74 333C145 260 257 232 386 238c-63 29-168 64-249 119-45 30-84 32-63-24Z" fill="none" stroke="url(#ring)" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M205 337h102" stroke="#16002e" stroke-width="13"/>
+</svg>
