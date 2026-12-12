@@ -1,51 +1,70 @@
 # Aurora Studio
 
-**A free, cloud-powered AI Roblox game-development studio.**
+A free, cloud-powered AI Roblox game-development studio.
 
-Aurora Studio is a planned standalone development platform for creating, coordinating, testing, and improving Roblox games with collaborating AI agents. It is intended to provide a polished desktop experience on Linux Mint and a companion Android APK, backed by shared cloud services and project state.
+**Current milestone: Android mobile prototype.** The mobile-first React + Vite + Capacitor app is in development. The first Android debug APK has been built successfully through GitHub Actions. The PC port is deferred until the owner is ready to test it.
 
-> **Project status: Planning only.** No application implementation has been authorized. Do not begin coding until the owner explicitly says **GO** or **build**.
+## Try the Android prototype
 
-## Core principles
+1. Open the [latest Android build workflow](https://github.com/mozayayayayay/Aurora-Studio/actions/workflows/android-build.yml).
+2. Open the newest successful run.
+3. Download the `aurora-android-debug` artifact.
+4. Extract the ZIP and install the APK on your Android device. This is a debug/testing build.
 
-- Cloud-hosted AI agents; no local AI models or local AI inference agents.
-- A simple, polished interface with sophisticated orchestration behind it.
-- Specialized agents that communicate, share context, delegate, review, and recover work.
-- A safe sandbox-first workflow; the stable project is protected until the user approves changes.
-- Roblox Studio remains the destination for project files and playtesting.
-- **Never publish a Roblox experience automatically.** The user must publish manually in Roblox Studio.
-- $0 target: no required subscriptions, paid API keys, paid hosting, or surprise charges. If free quotas or services are unavailable, pause and explain rather than incur costs.
-- Requirements, architecture, decisions, status, and progress are tracked in this repository.
+## Current mobile screens
 
-## Planned capabilities
+- Overview dashboard
+- Projects (local prototype drafts)
+- AI agents (planned-role preview)
+- AI Connections (provider setup preview)
+- Updates (GitHub Releases check, release notes, APK download progress)
+- Settings
 
-- Autonomous game-development workflows initiated with one or two high-level prompts.
-- Multi-agent planning, implementation, asset creation, testing, review, and integration.
-- AI Connections hub for provider setup, model assignment, health checks, quotas, and safe fallback.
-- Roblox Studio integration through a PC-side bridge/MCP and project synchronization.
-- Live Studio playtest visibility and diagnostics where technically supported.
-- Roblox trend research and analytics for the user's own games where official data access permits.
-- Obsidian-compatible shared knowledge vault and graph-linked notes.
-- Image Studio dedicated to generating five game-thumbnail options per request.
-- Background image-generation agent for game assets.
-- 3D modeling agent for Roblox-compatible models and environment assets.
-- Responsive Android companion with shared cloud projects, agent activity, approvals, and analytics.
+## Development
 
-## Documentation
+```bash
+npm install
+npm run dev
+```
 
-- [Project vision](docs/PROJECT_VISION.md)
+Build the web client:
+
+```bash
+npm run build
+```
+
+Generate and sync the Android project:
+
+```bash
+npx cap add android
+npx cap sync android
+```
+
+Build a debug APK:
+
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+## Update system
+
+The mobile Updates page checks GitHub Releases on launch and on demand. Production APK updates still require native checksum verification, a protected and consistent signing key, and Android's installer confirmation. Desktop signed in-place updates are planned for the PC port. See [the updater design](docs/UPDATE_SYSTEM.md).
+
+## Project documentation
+
+- [Vision](docs/PROJECT_VISION.md)
 - [Requirements](docs/REQUIREMENTS.md)
-- [Proposed architecture](docs/ARCHITECTURE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Agent system](docs/AGENT_SYSTEM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Project status](docs/PROJECT_STATUS.md)
 - [Decision log](docs/DECISIONS.md)
-- [Cost and security policy](docs/COST_AND_SECURITY.md)
-- [Agent system](docs/AGENT_SYSTEM.md)
+- [Cost and security](docs/COST_AND_SECURITY.md)
 
 ## Important constraints
 
-A permanently unlimited cloud AI service and always-on cloud infrastructure cannot be guaranteed at $0. Free tiers have quotas, eligibility rules, uptime limits, and can change. Aurora must make those limits visible, support compatible free providers where possible, and stop safely when no permitted free capacity remains. It must never silently switch to a paid service.
-
-## Current state
-
-This repository currently records the plan. Implementation, provider selection, technical validation, and feature delivery have not started.
+- AI agents and inference are cloud-hosted; no local AI models or agents.
+- Target $0 operation; no surprise paid usage. Pause when free quotas are exhausted.
+- Agent changes require owner approval before merging into the main project.
+- Aurora must never publish a Roblox experience automatically.
