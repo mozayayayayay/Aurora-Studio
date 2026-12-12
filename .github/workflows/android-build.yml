@@ -24,6 +24,35 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - run: npx cap add android
+      - name: Generate native Android launcher icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1024 -h 1024 public/aurora-mark.svg -o /tmp/aurora-icon.png
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path("android/app/src/main/res")
+          source = Image.open("/tmp/aurora-icon.png").convert("RGBA")
+          for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
+              folder = root / f"mipmap-{density}"
+              folder.mkdir(parents=True, exist_ok=True)
+              source.resize((size,size), Image.Resampling.LANCZOS).save(folder / "ic_launcher.png")
+              source.resize((size,size), Image.Resampling.LANCZOS).save(folder / "ic_launcher_round.png")
+          adaptive = root / "mipmap-xxxhdpi"
+          fg = Image.new("RGBA",(432,432),(0,0,0,0))
+          mark = source.resize((380,380),Image.Resampling.LANCZOS)
+          fg.alpha_composite(mark,((432-380)//2,(432-380)//2))
+          fg.save(adaptive / "ic_launcher_foreground.png")
+          anydpi = root / "mipmap-anydpi-v26"
+          anydpi.mkdir(parents=True,exist_ok=True)
+          (anydpi / "ic_launcher.xml").write_text('''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/aurora_icon_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>''')
+          (anydpi / "ic_launcher_round.xml").write_text('''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/aurora_icon_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>''')
+          colors = root / "values"
+          colors.mkdir(parents=True,exist_ok=True)
+          (colors / "aurora_icon.xml").write_text('''<resources><color name="aurora_icon_background">#080014</color></resources>''')
+          PY
       - run: npx cap sync android
       - name: Build test APK
         working-directory: android
