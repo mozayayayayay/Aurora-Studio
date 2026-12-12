@@ -12,6 +12,7 @@ _Last updated: 2026-12-12_
 - [x] GitHub Releases version check, release notes, APK asset detection, and download progress UI.
 
 ## Completed in current build branch
+- [x] Added reproducible purple Aurora icon generation for desktop packages; CI creates the PNG and ICO files before Tauri packaging.
 - [x] Selected Supabase Auth + PostgreSQL as shared account/data foundation.
 - [x] Added initial database schema for profiles, projects, conversations, messages, tasks, agent events, approvals, artifacts, preferences, and usage records.
 - [x] Enabled RLS policies for user-owned data and project-owned child records.
