@@ -1,6 +1,6 @@
 # Aurora Studio — Roadmap
 
-**No implementation phase has been authorized.** This roadmap is a planning sequence, not a promise of dates.
+**Implementation authorized on 2026-12-12.** This roadmap tracks the actual build sequence; completion requires test evidence.
 
 ## Phase 0 — Requirements and feasibility (current)
 - [x] Create repository as project source of truth.
