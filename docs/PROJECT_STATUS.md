@@ -3,65 +3,47 @@
 _Last updated: 2026-12-12_
 
 ## Overall state
+**Mobile implementation started.** The owner explicitly authorized the mobile port now. PC implementation and testing are deferred until the owner is ready.
 
-**Planning only.** Implementation has **not** been authorized. The repository currently contains planning documentation only.
+## Confirmed constraints
+- Cloud-hosted AI agents only; no local AI models or autonomous local agents.
+- $0 operating target; never silently use paid services.
+- Sandbox changes require owner approval before merging to Main Project.
+- Aurora must never publish Roblox experiences automatically.
+- GitHub repository remains the source of truth.
+- Android and desktop should share a consistent GitHub Releases update experience.
 
-## Confirmed project constraints
+## Completed in this milestone
+- [x] React + Vite + Capacitor mobile-first app scaffold.
+- [x] Responsive dark Aurora Studio interface.
+- [x] Overview, Projects, Agents, AI Connections, Updates, and Settings screens.
+- [x] Local project draft creation for UI testing (not cloud sync).
+- [x] GitHub Releases latest-version check on app launch and manual refresh.
+- [x] Release notes and Android APK asset detection.
+- [x] APK download progress UI.
+- [x] GitHub Actions workflow to build a debug Android APK artifact.
 
-- Product name: Aurora Studio.
-- Repository: https://github.com/mozayayayayay/Aurora-Studio
-- Target clients: Linux Mint desktop and Android APK.
-- AI inference and autonomous agents run in the cloud; no local AI models/agents.
-- Target operating cost: $0. No surprise charges; pause when free capacity is exhausted.
-- Sandbox-first development; user approval required before merging to Main Project.
-- Roblox publishing is always manual by the user in Roblox Studio.
-- Repository is the source of truth for project documentation and progress.
+## Next
+- [ ] Verify TypeScript/Vite build and fix errors.
+- [ ] Generate and validate the first Android APK.
+- [ ] Add native Android checksum verification and installer handoff.
+- [ ] Configure protected Android signing for upgrade-compatible releases.
+- [ ] Build cloud backend and real account/project sync.
+- [ ] Implement AI provider connections and real agent orchestration.
 
-## Completed
+## Deferred
+- PC desktop port and end-to-end testing.
+- Desktop signed updater and installers.
+- Roblox Studio bridge and playtest integration.
+- Sandbox/main merge workflow.
+- Image and 3D generation integrations.
+- Roblox research/analytics and Obsidian sync.
 
-- [x] Repository created by owner and verified accessible.
-- [x] Public repository and write permissions verified.
-- [x] Initial project overview documented.
-- [x] Vision and requirements documented.
-- [x] Proposed architecture documented.
-- [x] Agent system documented.
-- [x] Roadmap documented.
-- [x] Cost/security principles documented.
-- [x] Decision log initialized.
+## Truthful feature status
+This is an early mobile UI prototype. Project drafts are stored locally on the device. Cloud sync, real AI agents, provider connections, Roblox Studio control, and native verified in-place APK installation are not yet implemented.
 
-## In progress
-
-- [ ] Requirements review and remaining decisions.
-- [ ] Technical feasibility validation.
-- [ ] Free-tier/provider research and validation.
-- [ ] Existing Roblox Studio bridge compatibility assessment.
-
-## Not started
-
-- Application source code
-- Cloud backend
-- Desktop application
-- Android application
-- AI provider integrations
-- Agent orchestration
-- Roblox Studio connector changes
-- Sandbox/sync implementation
-- Image Studio and image generation agent
-- 3D modeling agent
-- Analytics and research dashboards
-- Obsidian synchronization
-
-## Immediate next steps
-
-1. Review these documents and correct any misunderstood requirements.
-2. Resolve high-impact open decisions without starting implementation.
-3. Validate the technical and $0 operating constraints.
-4. Wait for the owner's explicit **GO** before creating application code.
-
-## Important guardrails
-
+## Guardrails
 - Never automatically publish a Roblox experience.
-- Never merge agent changes into Main Project without explicit user approval.
-- Never silently use a paid provider or service.
-- Never claim a feature is working until it has been implemented and tested.
-- Keep this file updated whenever project status or decisions change.
+- Never merge agent changes into Main Project without approval.
+- Never silently use paid providers or services.
+- Update this file after each meaningful milestone.
