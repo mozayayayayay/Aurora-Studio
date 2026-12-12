@@ -29,6 +29,12 @@ _Last updated: 2026-12-12_
 - [x] Android CI workflow configured with explicit SDK packages.
 - [x] Established Aurora's official purple cosmic “A” app-icon direction and applied a matching vector mark to the web app favicon and install manifest.
 
+## Mobile layout update (v0.1.3-preview.1)
+- [x] Respect Android camera/display cutout safe areas.
+- [x] Fit mobile sections into a fixed viewport with no page scrolling.
+- [x] Compact cards, navigation, and section spacing for phone screens.
+- [x] Remove leftover green-tinted surfaces and accents; use purple/neutral palette.
+
 ## Next
 - [ ] Test the APK on the owner's Android device and fix UI/device issues.
 - [ ] Generate native Android launcher icon assets from the approved master artwork and sync them into the Android project.
