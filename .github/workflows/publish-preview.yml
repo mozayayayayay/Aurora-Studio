@@ -2,8 +2,8 @@ name: Publish Aurora preview release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - "build/pc-mobile-cloud-foundation"
 
 permissions:
   contents: write
@@ -30,8 +30,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" release-assets/Aurora-Studio-Android-preview.apk \
+          gh release create "v0.1.2-preview.1" release-assets/Aurora-Studio-Android-preview.apk \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "Aurora Studio ${GITHUB_REF_NAME}" \
+            --title "Aurora Studio v0.1.2 Preview 1" \
             --prerelease \
             --notes "Android preview build. This is a debug APK for testing, not a signed production release. Linux DEB packaging will be attached after desktop CI succeeds."
