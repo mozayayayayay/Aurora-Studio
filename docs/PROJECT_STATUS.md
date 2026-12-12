@@ -3,17 +3,17 @@
 _Last updated: 2026-12-12_
 
 ## Overall state
-**Mobile implementation started.** The owner explicitly authorized the mobile port now. PC implementation and testing are deferred until the owner is ready.
+**Mobile prototype built successfully.** The owner authorized the mobile port now; PC implementation and testing remain deferred.
 
 ## Confirmed constraints
 - Cloud-hosted AI agents only; no local AI models or autonomous local agents.
 - $0 operating target; never silently use paid services.
 - Sandbox changes require owner approval before merging to Main Project.
 - Aurora must never publish Roblox experiences automatically.
-- GitHub repository remains the source of truth.
+- GitHub repository is the source of truth.
 - Android and desktop should share a consistent GitHub Releases update experience.
 
-## Completed in this milestone
+## Completed
 - [x] React + Vite + Capacitor mobile-first app scaffold.
 - [x] Responsive dark Aurora Studio interface.
 - [x] Overview, Projects, Agents, AI Connections, Updates, and Settings screens.
@@ -21,26 +21,29 @@ _Last updated: 2026-12-12_
 - [x] GitHub Releases latest-version check on app launch and manual refresh.
 - [x] Release notes and Android APK asset detection.
 - [x] APK download progress UI.
-- [x] GitHub Actions workflow to build a debug Android APK artifact.
+- [x] TypeScript/Vite production build passed in GitHub Actions.
+- [x] Capacitor Android project generation and sync passed.
+- [x] Gradle debug APK build passed.
+- [x] Test APK uploaded as GitHub Actions artifact: aurora-android-debug.
+- [x] Android CI workflow configured with explicit SDK packages.
 
 ## Next
-- [ ] Verify TypeScript/Vite build and fix errors.
-- [ ] Generate and validate the first Android APK.
-- [ ] Add native Android checksum verification and installer handoff.
+- [ ] Test the APK on the owner's Android device and fix UI/device issues.
+- [ ] Add native Android checksum verification and package-installer handoff.
 - [ ] Configure protected Android signing for upgrade-compatible releases.
 - [ ] Build cloud backend and real account/project sync.
 - [ ] Implement AI provider connections and real agent orchestration.
 
 ## Deferred
 - PC desktop port and end-to-end testing.
-- Desktop signed updater and installers.
+- Desktop signed in-place updater and installers.
 - Roblox Studio bridge and playtest integration.
 - Sandbox/main merge workflow.
 - Image and 3D generation integrations.
 - Roblox research/analytics and Obsidian sync.
 
 ## Truthful feature status
-This is an early mobile UI prototype. Project drafts are stored locally on the device. Cloud sync, real AI agents, provider connections, Roblox Studio control, and native verified in-place APK installation are not yet implemented.
+This is an early mobile UI prototype. Project drafts are stored locally on the device. Cloud sync, real AI agents, provider connections, Roblox Studio control, and native verified in-place APK installation are not yet implemented. The current test APK is a debug build, not a production update package.
 
 ## Guardrails
 - Never automatically publish a Roblox experience.
