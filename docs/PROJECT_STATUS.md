@@ -4,7 +4,7 @@ _Last updated: 2026-12-12_
 
 ## Overall state
 
-<badge>Planning</badge> Implementation has **not** been authorized. The repository currently contains planning documentation only.
+**Planning only.** Implementation has **not** been authorized. The repository currently contains planning documentation only.
 
 ## Confirmed project constraints
 
