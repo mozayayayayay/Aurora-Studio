@@ -37,7 +37,7 @@ _Last updated: 2026-12-12_
 
 ## Next
 - [ ] Test the APK on the owner's Android device and fix UI/device issues.
-- [ ] Generate native Android launcher icon assets from the approved master artwork and sync them into the Android project.
+- [x] Generate native Android launcher icon assets from the Aurora brand artwork during CI, including density-specific and adaptive launcher icons.
 - [ ] Add native Android checksum verification and package-installer handoff.
 - [ ] Configure protected Android signing for upgrade-compatible releases.
 - [ ] Build cloud backend and real account/project sync.
