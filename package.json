@@ -1,12 +1,13 @@
 {
   "name": "aurora-studio",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
@@ -14,7 +15,9 @@
     "@capacitor/app": "^7.1.0",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "@supabase/supabase-js": "^2.57.0",
+    "@tauri-apps/api": "^2.8.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
@@ -22,6 +25,7 @@
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "~5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "@tauri-apps/cli": "^2.8.4"
   }
 }

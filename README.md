@@ -2,7 +2,7 @@
 
 A free, cloud-powered AI Roblox game-development studio.
 
-**Current milestone: Android mobile prototype.** The mobile-first React + Vite + Capacitor app is in development. The first Android debug APK has been built successfully through GitHub Actions. The PC port is deferred until the owner is ready to test it.
+**Current milestone: shared PC + Android foundation.** The existing React + Vite + Capacitor client is being extended with a Tauri desktop app and shared cloud identity. A prior Android debug UI preview exists; it is not a production release.
 
 ## Try the Android prototype
 
@@ -51,6 +51,18 @@ cd android
 
 The mobile Updates page checks GitHub Releases on launch and on demand. Production APK updates still require native checksum verification, a protected and consistent signing key, and Android's installer confirmation. Desktop signed in-place updates are planned for the PC port. See [the updater design](docs/UPDATE_SYSTEM.md).
 
+## Account and cloud setup
+
+Google login and cross-device progress use Supabase Auth + PostgreSQL with Row Level Security. See [account and sync setup](docs/ACCOUNT_AND_SYNC.md). The client intentionally keeps Google sign-in disabled until the owner supplies the Supabase project URL/public key and configures Google OAuth. No service-role key belongs in the app.
+
+## PC desktop
+
+The PC target is Tauri 2 for Linux Mint and Windows. See [desktop requirements](docs/PC_DESKTOP.md). The desktop updater must use signed releases and preserve local data.
+
+## Delivery checklist
+
+Track every feature and owner-provided setup item in [the complete implementation checklist](docs/IMPLEMENTATION_CHECKLIST.md).
+
 ## Project documentation
 
 - [Vision](docs/PROJECT_VISION.md)
@@ -61,6 +73,9 @@ The mobile Updates page checks GitHub Releases on launch and on demand. Producti
 - [Project status](docs/PROJECT_STATUS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Cost and security](docs/COST_AND_SECURITY.md)
+- [Account and sync](docs/ACCOUNT_AND_SYNC.md)
+- [PC desktop](docs/PC_DESKTOP.md)
+- [Implementation checklist](docs/IMPLEMENTATION_CHECKLIST.md)
 
 ## Important constraints
 
