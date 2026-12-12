@@ -1,10 +1,10 @@
 name: Publish Android UI preview release
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Android build"]
+    types: [completed]
     branches: [main]
-    paths:
-      - .github/workflows/publish-ui-preview.yml
 
 permissions:
   contents: write
@@ -12,22 +12,24 @@ permissions:
 
 jobs:
   publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download the successful Android build for this exact commit
+      - name: Download APK from the exact successful Android build
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          gh run download 48994640334 --repo "${GITHUB_REPOSITORY}" --name aurora-android-debug --dir release-assets
+          gh run download "$BUILD_RUN_ID" --repo "$GITHUB_REPOSITORY" --name aurora-android-debug --dir release-assets
           APK="$(find release-assets -type f -name '*.apk' -print -quit)"
           test -n "$APK"
           mkdir -p publish
-          cp "$APK" publish/aurora-studio-0.1.0-ui-preview.apk
-      - name: Publish GitHub release
+          cp "$APK" publish/aurora-studio-0.1.1-ui-preview.apk
+      - name: Publish v0.1.1 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 publish/aurora-studio-0.1.0-ui-preview.apk \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "Aurora Studio v0.1.0 - UI Preview" \
-            --notes "First Android UI preview build of Aurora Studio. This is a debug APK intended only for interface testing. Mobile functionality is intentionally deferred until after the PC version. Install the APK manually; this is not a production-signed release."
+          gh release create v0.1.1 publish/aurora-studio-0.1.1-ui-preview.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Aurora Studio v0.1.1 - Purple UI Preview" \
+            --notes "Purple accent theme update for the Android UI preview. This is a debug APK intended only for interface testing. Mobile functionality remains deferred until after the PC version. Install manually; this is not a production-signed release."
