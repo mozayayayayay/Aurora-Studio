@@ -12,6 +12,7 @@ _Last updated: 2026-12-12_
 - Aurora must never publish Roblox experiences automatically.
 - GitHub repository is the source of truth.
 - Android and desktop should share a consistent GitHub Releases update experience.
+- Official brand icon: dark cosmic-purple rounded square with a luminous geometric “A”, orbital swoosh, aurora ribbons, and star accents. Keep this identity consistent across PC, Android, and web surfaces.
 
 ## Completed
 - [x] React + Vite + Capacitor mobile-first app scaffold.
@@ -26,9 +27,11 @@ _Last updated: 2026-12-12_
 - [x] Gradle debug APK build passed.
 - [x] Test APK uploaded as GitHub Actions artifact: aurora-android-debug.
 - [x] Android CI workflow configured with explicit SDK packages.
+- [x] Established Aurora's official purple cosmic “A” app-icon direction and applied a matching vector mark to the web app favicon and install manifest.
 
 ## Next
 - [ ] Test the APK on the owner's Android device and fix UI/device issues.
+- [ ] Generate native Android launcher icon assets from the approved master artwork and sync them into the Android project.
 - [ ] Add native Android checksum verification and package-installer handoff.
 - [ ] Configure protected Android signing for upgrade-compatible releases.
 - [ ] Build cloud backend and real account/project sync.
