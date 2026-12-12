@@ -26,7 +26,7 @@ Each release should have a semantic version tag, human-readable release notes, p
 - [x] Check latest GitHub Release on launch.
 - [x] Manual refresh and semantic version comparison.
 - [x] Release notes and APK detection.
-- [x] APK download progress UI.
+- [x] APK download progress UI.\n- [ ] Validate release APK signing consistency and Android installer handoff.
 - [x] Android debug APK CI artifact.
 - [ ] Native checksum verification and package-installer handoff.
 - [ ] Protected signing key and signed Android release pipeline.
