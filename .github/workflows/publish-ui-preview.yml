@@ -1,4 +1,4 @@
-name: Publish Android UI preview release
+name: Publish Android mobile preview release
 
 on:
   workflow_run:
@@ -15,21 +15,25 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download APK from the exact successful Android build
+      - name: Download APK and checksum from the exact successful Android build
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           gh run download "$BUILD_RUN_ID" --repo "$GITHUB_REPOSITORY" --name aurora-android-debug --dir release-assets
           APK="$(find release-assets -type f -name '*.apk' -print -quit)"
+          CHECKSUM="$(find release-assets -type f -name '*.sha256' -print -quit)"
           test -n "$APK"
+          test -n "$CHECKSUM"
           mkdir -p publish
-          cp "$APK" publish/aurora-studio-0.1.3-preview.2-ui-preview.apk
-      - name: Publish v0.1.3-preview.2 release
+          cp "$APK" publish/aurora-studio-0.1.4-preview.1.apk
+          cp "$CHECKSUM" publish/aurora-studio-0.1.4-preview.1.apk.sha256
+      - name: Publish v0.1.4-preview.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.3-preview.2 publish/aurora-studio-0.1.3-preview.2-ui-preview.apk \
+          gh release create v0.1.4-preview.1 publish/aurora-studio-0.1.4-preview.1.apk publish/aurora-studio-0.1.4-preview.1.apk.sha256 \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Aurora Studio v0.1.3-preview.2 - Native Android App Icon" \
-            --notes "Native Android launcher icon update using Aurora's cosmic purple brand artwork, including legacy density icons and Android adaptive launcher icons. Debug APK for UI testing; not a production-signed upgrade package."
+            --prerelease \
+            --title "Aurora Studio v0.1.4-preview.1 - Mobile Redesign and Auto-Updater" \
+            --notes "Mobile UI refresh with a cleaner charcoal/purple layout and simplified navigation. Adds Android update detection, APK download, SHA-256 verification, and installer handoff. This is a debug preview build for testing, not a production-signed upgrade package. Android may require uninstalling the previous debug build before installing this preview; app data may be lost. The installer requires user confirmation."
