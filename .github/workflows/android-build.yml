@@ -64,7 +64,7 @@ jobs:
           source = manifest.read_text()
           permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
           if permission not in source:
-              source = source.replace("<application", permission + "\\n    <application", 1)
+              source = source.replace("<application", permission + "\n    <application", 1)
           manifest.write_text(source)
           PY
       - name: Build test APK
