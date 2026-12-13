@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import {Capacitor} from '@capacitor/core';
 import {Directory,Filesystem} from '@capacitor/filesystem';
 import {FileOpener} from '@capacitor-community/file-opener';
-import {ArrowDownToLine,ArrowUpRight,Bot,Boxes,Check,ChevronRight,Cloud,Code2,Compass,Gamepad2,Github,LoaderCircle,Menu,Plus,RefreshCw,Rocket,Search,Settings,ShieldCheck,Sparkles,X} from 'lucide-react';
+import {Activity,ArrowDownToLine,ArrowUpRight,Bot,Boxes,Check,ChevronRight,Cloud,Code2,Compass,Gamepad2,Github,LoaderCircle,Menu,Plus,RefreshCw,Rocket,Search,Settings,ShieldCheck,Sparkles,X} from 'lucide-react';
 type Page='home'|'projects'|'agents'|'connections'|'updates'|'settings';
 type Project={id:number;name:string;description:string;updated:string};
 type Release={tag_name:string;name:string;body:string;html_url:string;published_at:string;draft?:boolean;assets:{name:string;browser_download_url:string;size:number}[]};
