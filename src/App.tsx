@@ -9,7 +9,7 @@ type Release={tag_name:string;name:string;body:string;html_url:string;published_
 const VERSION='0.1.4-preview.1',REPO='mozayayayayay/Aurora-Studio';
 const nav:{id:Page;label:string;icon:any}[]=[{id:'home',label:'Overview',icon:LayoutDashboard},{id:'projects',label:'Projects',icon:Boxes},{id:'agents',label:'Agents',icon:Bot},{id:'connections',label:'AI connections',icon:Cloud},{id:'updates',label:'Updates',icon:ArrowDownToLine},{id:'settings',label:'Settings',icon:Settings}];
 function newer(a:string,b:string){
- const parse=(s:string)=>{const m=s.replace(/^v/i,'').match(/^(\d+)\\.(\d+)\\.(\d+)(?:-([0-9A-Za-z.-]+))?/);return m?{n:[+m[1],+m[2],+m[3]],pre:m[4]||''}:null};
+ const parse=(s:string)=>{const m=s.replace(/^v/i,'').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);return m?{n:[+m[1],+m[2],+m[3]],pre:m[4]||''}:null};
  const x=parse(a),y=parse(b);if(!x||!y)return false;
  for(let i=0;i<3;i++)if(x.n[i]!==y.n[i])return x.n[i]>y.n[i];
  if(!x.pre&&!y.pre)return false;if(!x.pre)return true;if(!y.pre)return false;
