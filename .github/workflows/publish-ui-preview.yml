@@ -26,14 +26,14 @@ jobs:
           test -n "$APK"
           test -n "$CHECKSUM"
           mkdir -p publish
-          cp "$APK" publish/aurora-studio-0.1.4-preview.1.apk
-          cp "$CHECKSUM" publish/aurora-studio-0.1.4-preview.1.apk.sha256
-      - name: Publish v0.1.4-preview.1
+          cp "$APK" publish/aurora-studio-0.1.4-preview.2.apk
+          cp "$CHECKSUM" publish/aurora-studio-0.1.4-preview.2.apk.sha256
+      - name: Publish v0.1.4-preview.2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.4-preview.1 publish/aurora-studio-0.1.4-preview.1.apk publish/aurora-studio-0.1.4-preview.1.apk.sha256 \
+          gh release create v0.1.4-preview.2 publish/aurora-studio-0.1.4-preview.2.apk publish/aurora-studio-0.1.4-preview.2.apk.sha256 \
             --repo "$GITHUB_REPOSITORY" \
             --prerelease \
-            --title "Aurora Studio v0.1.4-preview.1 - Mobile Redesign and Auto-Updater" \
-            --notes "Mobile UI refresh with a cleaner charcoal/purple layout and simplified navigation. Adds Android update detection, APK download, SHA-256 verification, and installer handoff. This is a debug preview build for testing, not a production-signed upgrade package. Android may require uninstalling the previous debug build before installing this preview; app data may be lost. The installer requires user confirmation."
+            --title "Aurora Studio v0.1.4-preview.2 - Minimal Home and Mobile Auto-Updater" \
+            --notes "Simplifies Aurora Home to show only Projects and Progress, retaining the mobile redesign and Android updater. Adds Android update detection, APK download, SHA-256 verification, and installer handoff. This is a debug preview build for testing, not a production-signed upgrade package. Android may require uninstalling the previous debug build before installing this preview; app data may be lost. The installer requires user confirmation."
