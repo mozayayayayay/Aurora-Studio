@@ -5,7 +5,7 @@ import {FileOpener} from '@capacitor-community/file-opener';
 import {Activity,ArrowDownToLine,ArrowUpRight,Bot,Boxes,Check,ChevronRight,Cloud,Code2,Compass,Gamepad2,Gauge,Github,LayoutDashboard,LoaderCircle,Menu,Plus,RefreshCw,Rocket,Search,Settings,ShieldCheck,Sparkles,X,Zap} from 'lucide-react';
 type Page='home'|'projects'|'agents'|'connections'|'updates'|'settings';
 type Project={id:number;name:string;description:string;updated:string};
-type Release={tag_name:string;name:string;body:string;html_url:string;published_at:string;assets:{name:string;browser_download_url:string;size:number}[]};
+type Release={tag_name:string;name:string;body:string;html_url:string;published_at:string;draft?:boolean;assets:{name:string;browser_download_url:string;size:number}[]};
 const VERSION='0.1.4-preview.1',REPO='mozayayayayay/Aurora-Studio';
 const nav:{id:Page;label:string;icon:any}[]=[{id:'home',label:'Overview',icon:LayoutDashboard},{id:'projects',label:'Projects',icon:Boxes},{id:'agents',label:'Agents',icon:Bot},{id:'connections',label:'AI connections',icon:Cloud},{id:'updates',label:'Updates',icon:ArrowDownToLine},{id:'settings',label:'Settings',icon:Settings}];
 function newer(a:string,b:string){
@@ -34,7 +34,7 @@ export function App(){
  useEffect(()=>{localStorage.setItem('aurora.projects',JSON.stringify(projects))},[projects]);useEffect(()=>{void check()},[]);
  const hasUpdate=!!release&&newer(release.tag_name,VERSION),current=nav.find(n=>n.id===page)?.label||'Overview';
  function message(s:string){setToast(s);window.setTimeout(()=>setToast(''),3000)}
- async function check(){setChecking(true);setError('');try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(r.status===404){setRelease(null);setError('No release has been published yet.');return}if(!r.ok)throw new Error('GitHub returned '+r.status);setRelease(await r.json() as Release)}catch(e){setError(e instanceof Error?e.message:'Could not check for updates.')}finally{setChecking(false)}}
+ async function check(){setChecking(true);setError('');try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw new Error('GitHub returned '+r.status);const releases=await r.json() as Release[];const latest=releases.filter(x=>!x.draft).sort((x,y)=>newer(x.tag_name,y.tag_name)?-1:newer(y.tag_name,x.tag_name)?1:0)[0];if(!latest){setRelease(null);setError('No release has been published yet.');return}setRelease(latest)}catch(e){setError(e instanceof Error?e.message:'Could not check for updates.')}finally{setChecking(false)}}
  async function download(){
   const asset=release?.assets.find(x=>x.name.toLowerCase().endsWith('.apk'));
   if(!asset){message('No Android APK is attached to this release yet.');return}
