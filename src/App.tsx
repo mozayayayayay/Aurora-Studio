@@ -9,7 +9,7 @@ type Release={tag_name:string;name:string;body:string;html_url:string;published_
 const VERSION='0.1.4-preview.1',REPO='mozayayayayay/Aurora-Studio';
 const nav:{id:Page;label:string;icon:any}[]=[{id:'home',label:'Overview',icon:LayoutDashboard},{id:'projects',label:'Projects',icon:Boxes},{id:'agents',label:'Agents',icon:Bot},{id:'connections',label:'AI connections',icon:Cloud},{id:'updates',label:'Updates',icon:ArrowDownToLine},{id:'settings',label:'Settings',icon:Settings}];
 function newer(a:string,b:string){
- const parse=(s:string)=>{const m=s.replace(/^v/i,'').match(/^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?/);return m?{n:[+m[1],+m[2],+m[3]],pre:m[4]||''}:null};
+ const parse=(s:string)=>{const m=s.replace(/^v/i,'').match(/^(\d+)\\.(\d+)\\.(\d+)(?:-([0-9A-Za-z.-]+))?/);return m?{n:[+m[1],+m[2],+m[3]],pre:m[4]||''}:null};
  const x=parse(a),y=parse(b);if(!x||!y)return false;
  for(let i=0;i<3;i++)if(x.n[i]!==y.n[i])return x.n[i]>y.n[i];
  if(!x.pre&&!y.pre)return false;if(!x.pre)return true;if(!y.pre)return false;
@@ -23,7 +23,7 @@ async function checksumFor(release:Release,assetName:string){
  const response=await fetch(asset.browser_download_url,{cache:'no-store'});if(!response.ok)throw new Error('Could not download the checksum manifest.');
  const body=await response.text();
  if(direct){const match=body.trim().match(/^([a-f0-9]{64})/i);if(match)return match[1].toLowerCase();}
- const line=body.split(/\\r?\\n/).find(x=>x.includes(assetName));
+ const line=body.split(/\r?\n/).find(x=>x.includes(assetName));
  const match=line?.match(/([a-f0-9]{64})/i);if(match)return match[1].toLowerCase();
  throw new Error('The APK checksum is missing or invalid in this release.');
 }
@@ -51,11 +51,12 @@ export function App(){
    if(actual!==expected)throw new Error('APK checksum verification failed. The file was not opened.');
    setProgress(100);
    if(Capacitor.getPlatform()==='android'&&Capacitor.isNativePlatform()){
-    const saved=await Filesystem.writeFile({path:'aurora-updates/'+asset.name,data:toBase64(bytes.buffer),directory:Directory.Cache,recursive:true});
+    const saved=await Filesystem.writeFile({path:'aurora-updates/'+asset.name,data:toBase64(bytes.buffer as ArrayBuffer),directory:Directory.Cache,recursive:true});
+    if(!saved.uri)throw new Error('The verified APK could not be saved for installation.');
     await FileOpener.open({filePath:saved.uri,contentType:'application/vnd.android.package-archive',openWithDefault:true});
     message('Verified update ready. Confirm installation in Android to finish.');
    }else{
-    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    const url=URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer],{type:'application/vnd.android.package-archive'}));
     const link=document.createElement('a');link.href=url;link.download=asset.name;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
     message('APK verified and downloaded. Open it to install.');
    }
