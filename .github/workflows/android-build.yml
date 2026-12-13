@@ -1,6 +1,8 @@
 name: Android build
 on:
   push:
+    branches: [main, feat/mobile-redesign-auto-updater]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -54,11 +56,28 @@ jobs:
           (colors / "aurora_icon.xml").write_text('''<resources><color name="aurora_icon_background">#080014</color></resources>''')
           PY
       - run: npx cap sync android
+      - name: Allow Android package installer handoff
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
+          if permission not in source:
+              source = source.replace("<application", permission + "\n    <application", 1)
+          manifest.write_text(source)
+          PY
       - name: Build test APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Generate APK checksum
+        run: |
+          cd android/app/build/outputs/apk/debug
+          sha256sum app-debug.apk > app-debug.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: aurora-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
           retention-days: 14

@@ -1,6 +1,6 @@
 # Aurora Studio — Project Status
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-13_
 
 ## Overall state
 **Mobile prototype built successfully.** The owner authorized the mobile port now; PC implementation and testing remain deferred.
@@ -35,10 +35,20 @@ _Last updated: 2026-12-12_
 - [x] Compact cards, navigation, and section spacing for phone screens.
 - [x] Remove leftover green-tinted surfaces and accents; use purple/neutral palette.
 
+## Mobile refresh (v0.1.4-preview.1)
+- [x] Rework the phone UI with a quieter charcoal/purple palette, simpler cards, and less decorative clutter.
+- [x] Keep the mobile layout fixed to the viewport and respect Android display cutouts.
+- [x] Simplify bottom navigation to Home, Projects, Agents, Updates, and Settings; AI Connections remains in the drawer.
+- [x] Add Capacitor filesystem and native file-opening support for APK handoff.
+- [x] Verify APK SHA-256 before opening the Android installer.
+- [x] Add Android package-installer permission to generated manifest.
+- [x] Generate SHA-256 sidecar in Android CI artifact.
+
 ## Next
-- [ ] Test the APK on the owner's Android device and fix UI/device issues.
+- [ ] Test the redesigned APK on the owner's Android device and adjust screen-specific spacing.
+- [ ] Configure persistent Android release signing and publish APK plus checksum as GitHub Release assets.
 - [x] Generate native Android launcher icon assets from the Aurora brand artwork during CI, including density-specific and adaptive launcher icons.
-- [ ] Add native Android checksum verification and package-installer handoff.
+- [x] Add native Android checksum verification and package-installer handoff.
 - [ ] Configure protected Android signing for upgrade-compatible releases.
 - [ ] Build cloud backend and real account/project sync.
 - [ ] Implement AI provider connections and real agent orchestration.
@@ -52,7 +62,7 @@ _Last updated: 2026-12-12_
 - Roblox research/analytics and Obsidian sync.
 
 ## Truthful feature status
-This is an early mobile UI prototype. Project drafts are stored locally on the device. Cloud sync, real AI agents, provider connections, Roblox Studio control, and native verified in-place APK installation are not yet implemented. The current test APK is a debug build, not a production update package.
+This is an early mobile UI prototype. Project drafts are stored locally on the device. Cloud sync, real AI agents, provider connections, Roblox Studio control, and production-signed release distribution are not yet implemented. The preview updater now verifies APK checksums and hands verified files to Android's installer; physical-device upgrade testing and persistent release signing remain outstanding. The current test APK is a debug build, not a production update package.
 
 ## Guardrails
 - Never automatically publish a Roblox experience.
