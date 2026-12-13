@@ -35,6 +35,12 @@ _Last updated: 2026-12-13_
 - [x] Compact cards, navigation, and section spacing for phone screens.
 - [x] Remove leftover green-tinted surfaces and accents; use purple/neutral palette.
 
+## Minimal home redesign (next preview)
+- [x] Remove the promotional hero, overview statistics, decorative panels, and redundant explanatory copy from Home.
+- [x] Make Home contain only Projects and Progress sections.
+- [x] Keep detailed areas such as Agents, AI Connections, Updates, and Settings in their own navigation sections.
+- [x] Show honest draft progress states; real task-based progress depends on the upcoming project/agent backend.
+
 ## Mobile refresh (v0.1.4-preview.1)
 - [x] Rework the phone UI with a quieter charcoal/purple palette, simpler cards, and less decorative clutter.
 - [x] Keep the mobile layout fixed to the viewport and respect Android display cutouts.
