@@ -1,11 +1,32 @@
 import {useEffect,useState} from 'react';
+import {Capacitor} from '@capacitor/core';
+import {Directory,Filesystem} from '@capacitor/filesystem';
+import {FileOpener} from '@capacitor-community/file-opener';
 import {Activity,ArrowDownToLine,ArrowUpRight,Bot,Boxes,Check,ChevronRight,Cloud,Code2,Compass,Gamepad2,Gauge,Github,LayoutDashboard,LoaderCircle,Menu,Plus,RefreshCw,Rocket,Search,Settings,ShieldCheck,Sparkles,X,Zap} from 'lucide-react';
 type Page='home'|'projects'|'agents'|'connections'|'updates'|'settings';
 type Project={id:number;name:string;description:string;updated:string};
 type Release={tag_name:string;name:string;body:string;html_url:string;published_at:string;assets:{name:string;browser_download_url:string;size:number}[]};
-const VERSION='0.1.3-preview.1',REPO='mozayayayayay/Aurora-Studio';
+const VERSION='0.1.4-preview.1',REPO='mozayayayayay/Aurora-Studio';
 const nav:{id:Page;label:string;icon:any}[]=[{id:'home',label:'Overview',icon:LayoutDashboard},{id:'projects',label:'Projects',icon:Boxes},{id:'agents',label:'Agents',icon:Bot},{id:'connections',label:'AI connections',icon:Cloud},{id:'updates',label:'Updates',icon:ArrowDownToLine},{id:'settings',label:'Settings',icon:Settings}];
-function newer(a:string,b:string){const x=a.replace(/^v/i,'').split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
+function newer(a:string,b:string){
+ const parse=(s:string)=>{const m=s.replace(/^v/i,'').match(/^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?/);return m?{n:[+m[1],+m[2],+m[3]],pre:m[4]||''}:null};
+ const x=parse(a),y=parse(b);if(!x||!y)return false;
+ for(let i=0;i<3;i++)if(x.n[i]!==y.n[i])return x.n[i]>y.n[i];
+ if(!x.pre&&!y.pre)return false;if(!x.pre)return true;if(!y.pre)return false;
+ return x.pre.localeCompare(y.pre,undefined,{numeric:true})>0;
+}
+function toBase64(buffer:ArrayBuffer){const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
+async function checksumFor(release:Release,assetName:string){
+ const direct=release.assets.find(x=>x.name===assetName+'.sha256');
+ const manifest=release.assets.find(x=>x.name.toLowerCase()==='checksums.txt'||x.name.toLowerCase()==='sha256sums.txt');
+ const asset=direct||manifest;if(!asset)throw new Error('This release has no SHA-256 checksum. Installation was stopped for safety.');
+ const response=await fetch(asset.browser_download_url,{cache:'no-store'});if(!response.ok)throw new Error('Could not download the checksum manifest.');
+ const body=await response.text();
+ if(direct){const match=body.trim().match(/^([a-f0-9]{64})/i);if(match)return match[1].toLowerCase();}
+ const line=body.split(/\\r?\\n/).find(x=>x.includes(assetName));
+ const match=line?.match(/([a-f0-9]{64})/i);if(match)return match[1].toLowerCase();
+ throw new Error('The APK checksum is missing or invalid in this release.');
+}
 function ago(s:string){const d=Math.floor((Date.now()-new Date(s).getTime())/86400000);return d<=0?'Today':d===1?'Yesterday':d+' days ago'}
 export function App(){
  const [page,setPage]=useState<Page>('home'),[projects,setProjects]=useState<Project[]>(()=>{try{return JSON.parse(localStorage.getItem('aurora.projects')||'[]')}catch{return []}});
@@ -14,7 +35,33 @@ export function App(){
  const hasUpdate=!!release&&newer(release.tag_name,VERSION),current=nav.find(n=>n.id===page)?.label||'Overview';
  function message(s:string){setToast(s);window.setTimeout(()=>setToast(''),3000)}
  async function check(){setChecking(true);setError('');try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(r.status===404){setRelease(null);setError('No release has been published yet.');return}if(!r.ok)throw new Error('GitHub returned '+r.status);setRelease(await r.json() as Release)}catch(e){setError(e instanceof Error?e.message:'Could not check for updates.')}finally{setChecking(false)}}
- async function download(){const a=release?.assets.find(x=>x.name.toLowerCase().endsWith('.apk'));if(!a){message('No Android APK is attached to this release yet.');return}setDownloading(true);setProgress(0);try{const r=await fetch(a.browser_download_url);if(!r.ok||!r.body)throw new Error('Download failed');const total=Number(r.headers.get('content-length'))||a.size,reader=r.body.getReader(),chunks:Uint8Array[]=[];let got=0;while(true){const v=await reader.read();if(v.done)break;if(v.value){chunks.push(v.value);got+=v.value.length;setProgress(Math.min(99,Math.round(got/total*100)))}}const blob=new Blob(chunks as BlobPart[],{type:'application/vnd.android.package-archive'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=a.name;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);setProgress(100);message('APK downloaded. Open it from Downloads to install.')}catch{window.open(a.browser_download_url,'_blank','noopener,noreferrer');message('Opened the APK download in your browser.')}finally{setDownloading(false)}}
+ async function download(){
+  const asset=release?.assets.find(x=>x.name.toLowerCase().endsWith('.apk'));
+  if(!asset){message('No Android APK is attached to this release yet.');return}
+  setDownloading(true);setProgress(0);setError('');
+  try{
+   const expected=await checksumFor(release!,asset.name);
+   const response=await fetch(asset.browser_download_url,{cache:'no-store'});
+   if(!response.ok||!response.body)throw new Error('APK download failed.');
+   const total=Number(response.headers.get('content-length'))||asset.size,reader=response.body.getReader(),chunks:Uint8Array[]=[];let received=0;
+   while(true){const part=await reader.read();if(part.done)break;if(part.value){chunks.push(part.value);received+=part.value.length;setProgress(Math.min(95,Math.round(received/total*95)))}}
+   const bytes=new Uint8Array(received);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
+   const digest=await crypto.subtle.digest('SHA-256',bytes);
+   const actual=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
+   if(actual!==expected)throw new Error('APK checksum verification failed. The file was not opened.');
+   setProgress(100);
+   if(Capacitor.getPlatform()==='android'&&Capacitor.isNativePlatform()){
+    const saved=await Filesystem.writeFile({path:'aurora-updates/'+asset.name,data:toBase64(bytes.buffer),directory:Directory.Cache,recursive:true});
+    await FileOpener.open({filePath:saved.uri,contentType:'application/vnd.android.package-archive',openWithDefault:true});
+    message('Verified update ready. Confirm installation in Android to finish.');
+   }else{
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    const link=document.createElement('a');link.href=url;link.download=asset.name;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    message('APK verified and downloaded. Open it to install.');
+   }
+  }catch(e){const reason=e instanceof Error?e.message:'Could not install the update.';setError(reason);message(reason)}
+  finally{setDownloading(false)}
+ }
  function addProject(){if(!name.trim())return;setProjects(p=>[{id:Date.now(),name:name.trim(),description:description.trim()||'A new Roblox experience',updated:new Date().toISOString()},...p]);setName('');setDescription('');setCreate(false);setPage('projects');message('Draft saved on this device. Cloud sync is not connected yet.')}
  function go(p:Page){setPage(p);setMenu(false)}
  const visible=projects.filter(p=>p.name.toLowerCase().includes(query.toLowerCase()));
@@ -38,7 +85,7 @@ export function App(){
  </div><footer className="footer"><span>AURORA STUDIO · v{VERSION}</span><span>Built for creators <Sparkles size={12}/></span></footer></main>
  {create&&<div className="modal-backdrop" onClick={()=>setCreate(false)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="modal-x" onClick={()=>setCreate(false)}><X size={18}/></button><span className="brand-icon big"><Rocket size={20}/></span><div className="eyebrow">NEW EXPERIENCE</div><h2>Start a new project</h2><p>Give your Roblox game a name. You can add the full idea next.</p><label>Project name<input autoFocus value={name} onChange={e=>setName(e.target.value)} placeholder="My awesome game"/></label><label>Short description <small>OPTIONAL</small><textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="What are you thinking of building?"/></label><button className="primary full" onClick={addProject} disabled={!name.trim()}>Create project <ArrowUpRight size={15}/></button><small className="local-note">This prototype saves drafts locally on this device.</small></div></div>}
  {toast&&<div className="toast"><Check size={15}/>{toast}</div>}
- <nav className="mobile-nav">{nav.slice(0,5).map(n=><button key={n.id} className={page===n.id?'selected':''} onClick={()=>go(n.id)}><n.icon size={18}/><span>{n.id==='connections'?'AI':n.id==='home'?'Home':n.label}</span></button>)}</nav>
+ <nav className="mobile-nav">{nav.filter(n=>n.id!=='connections').map(n=><button key={n.id} className={page===n.id?'selected':''} onClick={()=>go(n.id)}><n.icon size={18}/><span>{n.id==='connections'?'AI':n.id==='home'?'Home':n.label}</span></button>)}</nav>
  </div>
 }
 function Stat({icon:Icon,label,value,note}:any){return <div className="stat"><span><Icon size={17}/></span><small>{label}</small><b>{value}</b><i>{note}</i></div>}
